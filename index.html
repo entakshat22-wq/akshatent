@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Akshat Enterprises</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',sans-serif;background:#f0f2f5;color:#1a1a2e;padding-bottom:130px;}
+.header{background:linear-gradient(135deg,#1a1a2e,#2d2d5e);color:#fff;padding:12px 16px 8px;position:sticky;top:0;z-index:100;box-shadow:0 3px 12px rgba(0,0,0,0.25);}
+.header-top{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.logo-row{display:flex;align-items:center;gap:10px;}
+.logo-box{width:42px;height:42px;background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.logo-box span{color:#1a1a2e;font-weight:900;font-size:12px;text-align:center;}
+.brand{font-size:17px;font-weight:900;letter-spacing:0.5px;}
+.tagline{font-size:10px;opacity:0.75;margin-top:1px;}
+.hbtns{display:flex;gap:6px;flex-shrink:0;}
+.hbtn{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);color:#fff;padding:5px 10px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap;}
+.hbtn:hover,.hbtn.act{background:rgba(255,255,255,0.28);}
+.contact-strip{display:flex;align-items:center;gap:12px;margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.15);font-size:10px;opacity:0.85;flex-wrap:wrap;}
+.contact-strip a{color:#fff;text-decoration:none;}
+.search-wrap{padding:10px 12px;background:#fff;border-bottom:1px solid #eee;}
+.search-box{display:flex;align-items:center;border:1.5px solid #ddd;border-radius:8px;padding:8px 12px;background:#fafafa;}
+.search-box input{border:none;outline:none;flex:1;font-size:14px;background:transparent;}
+.moq-bar{background:#fff;padding:10px 14px;border-bottom:2px solid #eee;display:none;}
+.moq-label{font-size:11px;color:#555;font-weight:600;margin-bottom:5px;display:flex;justify-content:space-between;}
+.moq-track{background:#eee;border-radius:20px;height:8px;overflow:hidden;}
+.moq-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#e63946,#f4a261,#2a9d8f);transition:width 0.4s;}
+.moq-msg{font-size:11px;margin-top:5px;font-weight:700;}
+.moq-ok{color:#2a9d8f;}.moq-no{color:#e63946;}
+.tabs{display:flex;overflow-x:auto;background:#fff;border-bottom:2px solid #eee;padding:0 10px;scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{padding:9px 14px;font-size:12px;font-weight:700;color:#888;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-2px;}
+.tab.active{color:#1a1a2e;border-bottom-color:#1a1a2e;}
+.content{padding:10px 12px;}
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+@media(min-width:480px){.cat-grid{grid-template-columns:repeat(4,1fr);}}
+.cat-card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.07);cursor:pointer;transition:transform 0.15s;}
+.cat-card:hover{transform:translateY(-3px);}
+.cat-img{height:100px;display:flex;align-items:center;justify-content:center;font-size:40px;position:relative;}
+.cat-name{text-align:center;padding:6px 4px 2px;font-weight:800;font-size:10px;letter-spacing:0.5px;text-transform:uppercase;}
+.cat-cnt{text-align:center;padding-bottom:8px;font-size:10px;color:#888;}
+.add-cat-card{background:#fff;border-radius:12px;border:2px dashed #ccc;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:140px;cursor:pointer;transition:all 0.2s;}
+.add-cat-card:hover{border-color:#1a1a2e;background:#f0f4ff;}
+.prod-hdr{display:flex;align-items:center;justify-content:space-between;padding:6px 0 10px;}
+.prod-hdr h2{font-size:14px;font-weight:800;}
+.back-btn{background:#1a1a2e;color:#fff;border:none;padding:6px 12px;border-radius:6px;font-size:12px;cursor:pointer;}
+.prod-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+@media(min-width:380px){.prod-grid{grid-template-columns:repeat(3,1fr);}}
+@media(min-width:560px){.prod-grid{grid-template-columns:repeat(4,1fr);}}
+.prod-card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,0.07);position:relative;display:flex;flex-direction:column;}
+.prod-photo{width:100%;aspect-ratio:1;object-fit:cover;background:#f8f8f8;display:block;}
+.prod-emoji{width:100%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:36px;background:#f8f8f8;}
+.prod-body{padding:8px 8px 10px;flex:1;display:flex;flex-direction:column;}
+.prod-name{font-size:11px;font-weight:700;color:#1a1a2e;margin-bottom:3px;line-height:1.3;flex:1;}
+.prod-price{font-size:13px;font-weight:800;color:#1a6b3c;margin-bottom:6px;}
+.out-tag{font-size:10px;color:#e63946;font-weight:700;}
+.stock-dot{position:absolute;top:7px;right:7px;width:8px;height:8px;border-radius:50%;z-index:2;}
+.dot-in{background:#2a9d8f;}.dot-out{background:#e63946;}
+.qty-row{display:flex;align-items:center;gap:5px;}
+.qbtn{width:26px;height:26px;border:none;border-radius:5px;background:#1a1a2e;color:#fff;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:800;}
+.qnum{font-size:13px;font-weight:800;min-width:20px;text-align:center;}
+.add-btn{width:100%;padding:7px;background:#1a1a2e;color:#fff;border:none;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;}
+.cart-bar{position:fixed;bottom:0;left:0;right:0;background:#1a1a2e;color:#fff;z-index:150;box-shadow:0 -3px 15px rgba(0,0,0,0.25);}
+.moq-mini{font-size:10px;font-weight:700;text-align:center;padding:4px;display:none;}
+.moq-mini.red{background:#e63946;}.moq-mini.green{background:#2a9d8f;}
+.cart-inner{display:flex;align-items:center;padding:10px 14px;gap:10px;}
+.cart-info{flex:1;}
+.cart-items-txt{font-size:13px;font-weight:700;}
+.cart-total-txt{font-size:11px;opacity:0.8;}
+.view-cart-btn{background:#25a244;border:none;color:#fff;padding:9px 16px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;}
+.wa-float{position:fixed;bottom:76px;right:12px;background:#25D366;color:#fff;border-radius:50px;padding:9px 14px;display:flex;align-items:center;gap:6px;font-weight:700;font-size:12px;text-decoration:none;box-shadow:0 4px 14px rgba(37,211,102,0.45);z-index:160;}
+.footer{background:#1a1a2e;color:rgba(255,255,255,0.75);text-align:center;padding:14px 16px;font-size:11px;line-height:1.8;}
+.footer a{color:#fff;text-decoration:none;}
+.ft-logo{font-size:15px;font-weight:800;color:#fff;margin-bottom:4px;}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:200;align-items:center;justify-content:center;padding:12px;}
+.overlay.active{display:flex;}
+.modal{background:#fff;border-radius:14px;padding:20px;width:100%;max-width:420px;max-height:92vh;overflow-y:auto;}
+.modal h3{font-size:16px;font-weight:800;margin-bottom:14px;}
+.modal label{font-size:12px;color:#666;font-weight:600;display:block;margin-bottom:4px;}
+.modal input,.modal select,.modal textarea{width:100%;border:1.5px solid #ddd;border-radius:7px;padding:9px 11px;font-size:13px;outline:none;margin-bottom:12px;font-family:inherit;}
+.modal input:focus{border-color:#1a1a2e;}
+.mbtn{display:flex;gap:8px;justify-content:flex-end;margin-top:4px;}
+.btn-c{padding:8px 16px;border-radius:7px;border:1.5px solid #ddd;background:#fff;font-size:13px;cursor:pointer;font-weight:600;}
+.btn-ok{padding:8px 16px;border-radius:7px;border:none;background:#1a1a2e;color:#fff;font-size:13px;cursor:pointer;font-weight:700;}
+.btn-wa{padding:10px;border-radius:8px;border:none;background:#25D366;color:#fff;font-size:14px;cursor:pointer;font-weight:700;width:100%;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px;}
+.photo-upload-box{border:2px dashed #ccc;border-radius:10px;padding:14px;text-align:center;cursor:pointer;margin-bottom:12px;transition:all 0.2s;position:relative;overflow:hidden;}
+.photo-upload-box:hover{border-color:#1a1a2e;background:#f8f8ff;}
+.photo-upload-box input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.photo-preview{width:100%;height:140px;object-fit:cover;border-radius:8px;display:none;margin-bottom:8px;}
+.photo-preview.show{display:block;}
+.photo-remove{background:#e63946;color:#fff;border:none;border-radius:6px;padding:4px 10px;font-size:11px;cursor:pointer;margin-bottom:12px;display:none;}
+.photo-remove.show{display:inline-block;}
+.cart-item-row{display:flex;align-items:center;padding:8px 0;border-bottom:1px solid #f0f0f0;gap:8px;}
+.ci-thumb{width:40px;height:40px;border-radius:6px;object-fit:cover;flex-shrink:0;background:#f5f5f5;display:flex;align-items:center;justify-content:center;font-size:20px;overflow:hidden;}
+.ci-thumb img{width:100%;height:100%;object-fit:cover;}
+.cir-name{flex:1;font-size:12px;font-weight:600;line-height:1.3;}
+.cir-sub{font-size:11px;color:#888;}
+.cir-total{font-size:13px;font-weight:800;color:#1a6b3c;white-space:nowrap;}
+.cir-rm{background:none;border:none;color:#e63946;font-size:15px;cursor:pointer;}
+.grand-total{font-size:15px;font-weight:800;text-align:right;padding:10px 0 4px;}
+.moq-warn{background:#fff3cd;border:1px solid #ffc107;border-radius:8px;padding:10px;font-size:12px;font-weight:700;color:#856404;margin-bottom:12px;text-align:center;}
+.moq-good{background:#d1fae5;border:1px solid #6ee7b7;border-radius:8px;padding:10px;font-size:12px;font-weight:700;color:#065f46;margin-bottom:12px;text-align:center;}
+.admin-section{margin-bottom:16px;}
+.sec-badge{display:inline-block;background:#1a1a2e;color:#fff;border-radius:5px;padding:3px 10px;font-size:11px;font-weight:700;margin-bottom:8px;}
+.admin-row{background:#fff;border-radius:8px;padding:9px 12px;display:flex;align-items:center;gap:8px;margin-bottom:6px;box-shadow:0 1px 4px rgba(0,0,0,0.06);}
+.ar-thumb{width:44px;height:44px;border-radius:7px;flex-shrink:0;background:#f5f5f5;display:flex;align-items:center;justify-content:center;font-size:22px;overflow:hidden;}
+.ar-thumb img{width:100%;height:100%;object-fit:cover;}
+.ar-info{flex:1;}
+.ar-name{font-size:12px;font-weight:700;}
+.ar-meta{font-size:11px;color:#888;}
+.stk-btn{font-size:10px;padding:4px 8px;border-radius:5px;border:1px solid #ccc;cursor:pointer;font-weight:700;white-space:nowrap;}
+.stk-in{background:#d1fae5;color:#065f46;border-color:#6ee7b7;}
+.stk-out{background:#fee2e2;color:#991b1b;border-color:#fca5a5;}
+.edit-b{background:#1a1a2e;color:#fff;border:none;padding:5px 8px;border-radius:5px;font-size:11px;cursor:pointer;}
+.del-b{background:#e63946;color:#fff;border:none;padding:5px 8px;border-radius:5px;font-size:11px;cursor:pointer;}
+.order-card{background:#fff;border-radius:10px;padding:12px;margin-bottom:10px;box-shadow:0 2px 6px rgba(0,0,0,0.07);}
+.order-hdr{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;}
+.order-name{font-size:13px;font-weight:800;}
+.order-time{font-size:10px;color:#888;}
+.order-total{font-size:14px;font-weight:800;color:#1a6b3c;margin-top:5px;}
+.order-wa-btn{background:#25D366;color:#fff;border:none;padding:6px 12px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;margin-top:8px;}
+.empty{text-align:center;padding:30px;color:#aaa;font-size:13px;}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div class="logo-row">
+      <div class="logo-box"><span>AE</span></div>
+      <div>
+        <div class="brand">AKSHAT ENTERPRISES</div>
+        <div class="tagline">akshatent.com &nbsp;|&nbsp; Wholesale Catalogue</div>
+      </div>
+    </div>
+    <div class="hbtns">
+      <button class="hbtn act" id="shopBtn" onclick="setMode('shop')">🛍️ Shop</button>
+      <button class="hbtn" id="ordersBtn" onclick="setMode('orders')">📋 Orders</button>
+      <button class="hbtn" id="adminBtn" onclick="checkAdmin()">⚙️ Admin</button>
+    </div>
+  </div>
+  <div class="contact-strip">
+    <a href="tel:9310050539">📞 9310050539</a>
+    <a href="https://wa.me/919310050539" target="_blank">💬 WhatsApp</a>
+    <span>📍 Delhi, India</span>
+    <span>🕐 Mon–Sat 9AM–7PM</span>
+  </div>
+</div>
+
+<div id="shopView">
+  <div class="search-wrap">
+    <div class="search-box">
+      <input type="text" placeholder="Search products..." id="searchInput" oninput="onSearch()"/>
+      <svg width="16" height="16" fill="none" stroke="#aaa" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </div>
+  </div>
+  <div class="moq-bar" id="moqBar">
+    <div class="moq-label"><span>Minimum Order: ₹5,000</span><span id="moqAmt">₹0 / ₹5,000</span></div>
+    <div class="moq-track"><div class="moq-fill" id="moqFill" style="width:0%"></div></div>
+    <div class="moq-msg" id="moqMsg"></div>
+  </div>
+  <div class="tabs" id="tabBar"></div>
+  <div class="content" id="mainContent"></div>
+</div>
+
+<div id="ordersView" style="display:none;padding:12px;">
+  <div style="font-size:15px;font-weight:800;margin-bottom:12px;">📋 Orders Received</div>
+  <div id="ordersList"></div>
+</div>
+
+<div class="cart-bar" id="cartBar" style="display:none;">
+  <div class="moq-mini" id="moqMini"></div>
+  <div class="cart-inner">
+    <div class="cart-info">
+      <div class="cart-items-txt" id="cartItemsTxt">0 items</div>
+      <div class="cart-total-txt" id="cartTotalTxt">₹0</div>
+    </div>
+    <button class="view-cart-btn" onclick="openCartModal()">🛒 View Cart →</button>
+  </div>
+</div>
+
+<a class="wa-float" href="https://wa.me/919310050539" target="_blank">💬 Chat</a>
+
+<div class="footer">
+  <div class="ft-logo">AKSHAT ENTERPRISES</div>
+  <div>📍 Delhi, India &nbsp;|&nbsp; <a href="tel:9310050539">📞 9310050539</a> &nbsp;|&nbsp; <a href="https://wa.me/919310050539">💬 WhatsApp</a></div>
+  <div style="margin-top:4px;">akshatent.com &nbsp;|&nbsp; Mon–Sat 9AM–7PM</div>
+  <div style="margin-top:4px;opacity:0.6;">Minimum Order Value: ₹5,000</div>
+</div>
+
+<!-- CART MODAL -->
+<div class="overlay" id="cartOverlay">
+  <div class="modal">
+    <h3>🛒 Your Cart</h3>
+    <div id="moqWarnBox"></div>
+    <div id="cartModalItems"></div>
+    <div class="grand-total" id="cartGrandTotal"></div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
+      <button class="btn-wa" id="proceedBtn" onclick="proceedToOrder()">📋 Place Order via WhatsApp</button>
+      <button class="btn-c" style="width:100%;" onclick="closeModal('cartOverlay')">Continue Shopping</button>
+    </div>
+  </div>
+</div>
+
+<!-- ORDER FORM -->
+<div class="overlay" id="orderOverlay">
+  <div class="modal">
+    <h3>📋 Your Details</h3>
+    <label>Full Name *</label>
+    <input type="text" id="custName" placeholder="Your name"/>
+    <label>Phone Number *</label>
+    <input type="tel" id="custPhone" placeholder="10-digit mobile number"/>
+    <label>Address (Optional)</label>
+    <textarea id="custAddr" rows="2" placeholder="Delivery address"></textarea>
+    <div id="orderSummaryBox" style="background:#f5f5f5;border-radius:8px;padding:10px;margin-bottom:12px;font-size:11px;line-height:1.8;max-height:140px;overflow-y:auto;"></div>
+    <button class="btn-wa" onclick="sendWhatsApp()">💬 Send Estimate on WhatsApp</button>
+    <button class="btn-c" style="width:100%;margin-top:8px;" onclick="closeModal('orderOverlay')">← Back</button>
+  </div>
+</div>
+
+<!-- ADD CATEGORY -->
+<div class="overlay" id="catOverlay">
+  <div class="modal">
+    <h3>➕ Add Category</h3>
+    <label>Name</label><input type="text" id="newCatName" placeholder="e.g. Home Appliances"/>
+    <label>Emoji Icon</label><input type="text" id="newCatIcon" placeholder="e.g. 🏠" maxlength="4"/>
+    <label>Color</label><input type="color" id="newCatColor" value="#e8f0fe" style="height:38px;cursor:pointer;"/>
+    <div class="mbtn">
+      <button class="btn-c" onclick="closeModal('catOverlay')">Cancel</button>
+      <button class="btn-ok" onclick="addCategory()">Add</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD/EDIT PRODUCT -->
+<div class="overlay" id="prodOverlay">
+  <div class="modal">
+    <h3 id="prodModalTitle">➕ Add Product</h3>
+    <input type="hidden" id="editProdId"/>
+    <label>Product Photo</label>
+    <img id="photoPreview" class="photo-preview" src="" alt="preview"/>
+    <button class="photo-remove" id="photoRemoveBtn" onclick="removePhoto()">✕ Remove Photo</button>
+    <div class="photo-upload-box" id="photoUploadBox">
+      <input type="file" accept="image/*" id="photoFileInput" onchange="handlePhotoUpload(event)"/>
+      <div style="font-size:28px;">📸</div>
+      <div style="font-size:12px;font-weight:600;color:#888;margin-top:6px;">Tap to upload from phone</div>
+      <div style="font-size:10px;color:#bbb;margin-top:3px;">JPG, PNG — max 2MB</div>
+    </div>
+    <label>Product Name *</label><input type="text" id="pName" placeholder="Product name"/>
+    <label>Category *</label><select id="pCat"></select>
+    <label>Selling Price (₹) *</label><input type="number" id="pPrice" placeholder="e.g. 180"/>
+    <label>Emoji (shown if no photo)</label><input type="text" id="pIcon" placeholder="e.g. 🧴" maxlength="4"/>
+    <label>Stock</label>
+    <select id="pStock"><option value="1">✅ In Stock</option><option value="0">❌ Out of Stock</option></select>
+    <div class="mbtn">
+      <button class="btn-c" onclick="closeModal('prodOverlay')">Cancel</button>
+      <button class="btn-ok" onclick="saveProduct()">Save Product</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN LOGIN -->
+<div class="overlay" id="adminLogin">
+  <div class="modal" style="max-width:300px;">
+    <h3>🔐 Admin Login</h3>
+    <label>Password</label>
+    <input type="password" id="adminPwd" placeholder="Enter password" onkeydown="if(event.key==='Enter')loginAdmin()"/>
+    <div style="font-size:11px;color:#888;margin-bottom:10px;">Default: <b>akshat123</b></div>
+    <div class="mbtn">
+      <button class="btn-c" onclick="closeModal('adminLogin')">Cancel</button>
+      <button class="btn-ok" onclick="loginAdmin()">Login</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const MOQ=5000;
+const DEF_CATS=[
+  {id:'latest',name:'New Arrivals',icon:'🆕',color:'linear-gradient(135deg,#e0f7fa,#e8eaf6)',special:'latest'},
+  {id:'fmcg',name:'FMCG',icon:'🧴',color:'#fff3e0'},
+  {id:'food',name:'Food',icon:'🍪',color:'#e8f5e9'},
+  {id:'gadgets',name:'Smart Gadgets',icon:'🔧',color:'#f3e5f5'},
+  {id:'elec',name:'Electronics',icon:'💡',color:'#e3f2fd'},
+  {id:'openbox',name:'Open Box',icon:'📦',color:'#fce4ec'},
+  {id:'chinese',name:'Chinese Items',icon:'🛍️',color:'#fffde7'},
+  {id:'others',name:'Others',icon:'🎁',color:'#f1f8e9'},
+];
+const DEF_PRODS=[
+  {id:'f1',cat:'fmcg',n:'Colgate Max Fresh 280/-',sp:180,icon:'🦷',stock:1,photo:''},
+  {id:'f2',cat:'fmcg',n:'Colgate Brush 11+2',sp:115,icon:'🪥',stock:1,photo:''},
+  {id:'f3',cat:'fmcg',n:'Dove Shampoo 240ml',sp:144,icon:'🧴',stock:1,photo:''},
+  {id:'f4',cat:'fmcg',n:'Dove Shampoo Pump 970ml',sp:465,icon:'🧴',stock:1,photo:''},
+  {id:'f5',cat:'fmcg',n:'Kaya Facewash 390ml',sp:55,icon:'💆',stock:1,photo:''},
+  {id:'f6',cat:'fmcg',n:'Kaya Bright Day Cream 990/-',sp:139,icon:'💆',stock:1,photo:''},
+  {id:'f7',cat:'fmcg',n:'Nivea Face Wash 299ml',sp:170,icon:'🧼',stock:1,photo:''},
+  {id:'f8',cat:'fmcg',n:'Nivea Roll On 249ml',sp:150,icon:'🌿',stock:1,photo:''},
+  {id:'f9',cat:'fmcg',n:'Pears Soap 4+1 405/-',sp:260,icon:'🧼',stock:1,photo:''},
+  {id:'f10',cat:'fmcg',n:'Lifebuoy Soap 5/-',sp:3,icon:'🧼',stock:1,photo:''},
+  {id:'f11',cat:'fmcg',n:'Glimmer Soap 40g*4pc',sp:20,icon:'🫧',stock:1,photo:''},
+  {id:'f12',cat:'fmcg',n:'Hit Spray Black 210ml',sp:160,icon:'🪲',stock:1,photo:''},
+  {id:'f13',cat:'fmcg',n:'Hit Spray Red 210ml',sp:160,icon:'🪲',stock:1,photo:''},
+  {id:'f14',cat:'fmcg',n:'Parachute Oil 368ml',sp:142,icon:'🥥',stock:1,photo:''},
+  {id:'f15',cat:'fmcg',n:'Surf Excel Front Load 169/-',sp:135,icon:'🫧',stock:1,photo:''},
+  {id:'f16',cat:'fmcg',n:'Tide Powder 9kg 925/-',sp:800,icon:'🫧',stock:1,photo:''},
+  {id:'f17',cat:'fmcg',n:'Vim Liquid 750ml 220/-',sp:170,icon:'🍽️',stock:1,photo:''},
+  {id:'f18',cat:'fmcg',n:'Whisper Ultra 470/-',sp:235,icon:'🌸',stock:1,photo:''},
+  {id:'f19',cat:'fmcg',n:'Park Avenue Deo 225/-',sp:112,icon:'💨',stock:1,photo:''},
+  {id:'f20',cat:'fmcg',n:'Sensodyne 225/-',sp:157,icon:'🦷',stock:1,photo:''},
+  {id:'f21',cat:'fmcg',n:'Himalaya Facewash 279ml',sp:140,icon:'🌿',stock:1,photo:''},
+  {id:'f22',cat:'fmcg',n:'Garnier Vit C Facewash',sp:208,icon:'🍋',stock:1,photo:''},
+  {id:'f23',cat:'fmcg',n:'Pril Dishwash 2L 499/-',sp:300,icon:'🍽️',stock:1,photo:''},
+  {id:'f24',cat:'fmcg',n:'Bellavita Perfume 599/-',sp:300,icon:'🫙',stock:1,photo:''},
+  {id:'f25',cat:'fmcg',n:'Laxman Rekha Refill 75/-',sp:45,icon:'🏠',stock:1,photo:''},
+  {id:'f26',cat:'fmcg',n:'Dozo Dishwash Gel 199/-',sp:100,icon:'🍽️',stock:1,photo:''},
+  {id:'f27',cat:'fmcg',n:'Santoor Soap 170/-',sp:80,icon:'🧼',stock:1,photo:''},
+  {id:'f28',cat:'fmcg',n:'Boroplus Soap 438/-',sp:150,icon:'🧼',stock:1,photo:''},
+  {id:'f29',cat:'fmcg',n:'Ponds Aloe Cool Talc 159/-',sp:60,icon:'🌸',stock:1,photo:''},
+  {id:'f30',cat:'fmcg',n:'Just Herbs Attar 749/-',sp:100,icon:'🌹',stock:1,photo:''},
+  {id:'fd1',cat:'food',n:'BTW Bhujia 150gm 99/-',sp:33,icon:'🍟',stock:1,photo:''},
+  {id:'fd2',cat:'food',n:'BTW Biscuit Jeera 400gm',sp:97.5,icon:'🍪',stock:1,photo:''},
+  {id:'fd3',cat:'food',n:'BTW Biscuit Kaju Pista 400gm',sp:122.5,icon:'🍪',stock:1,photo:''},
+  {id:'fd4',cat:'food',n:'Choco Fills',sp:164,icon:'🍫',stock:1,photo:''},
+  {id:'fd5',cat:'food',n:'Dark Fantasy 328/-',sp:164,icon:'🍫',stock:1,photo:''},
+  {id:'fd6',cat:'food',n:'BTW Cake Rusk 300gm',sp:125,icon:'🍰',stock:1,photo:''},
+  {id:'fd7',cat:'food',n:'Independence Butter Cookies 10/-',sp:4.5,icon:'🍪',stock:1,photo:''},
+  {id:'fd8',cat:'food',n:'Maliban Tea Time Cookies 10/-',sp:5,icon:'🍪',stock:1,photo:''},
+  {id:'g1',cat:'gadgets',n:'Bulb Camera 650/-',sp:650,icon:'📷',stock:1,photo:''},
+  {id:'g2',cat:'gadgets',n:'P47 Headphone 200/-',sp:200,icon:'🎧',stock:1,photo:''},
+  {id:'g3',cat:'gadgets',n:'Pro 2 Buds TWS 350/-',sp:350,icon:'🎧',stock:1,photo:''},
+  {id:'g4',cat:'gadgets',n:'Car Washer 1100/-',sp:1100,icon:'🚗',stock:1,photo:''},
+  {id:'g5',cat:'gadgets',n:'Mosquito Killer Lamp 100/-',sp:100,icon:'🪲',stock:1,photo:''},
+  {id:'g6',cat:'gadgets',n:'Alarm Lock 250/-',sp:250,icon:'🔒',stock:1,photo:''},
+  {id:'g7',cat:'gadgets',n:'Thermo Flask 1000ml 300/-',sp:300,icon:'☕',stock:1,photo:''},
+  {id:'g8',cat:'gadgets',n:'Laptop Stand 250/-',sp:250,icon:'💻',stock:1,photo:''},
+  {id:'g9',cat:'gadgets',n:'Mini Steam Iron 250/-',sp:250,icon:'👔',stock:1,photo:''},
+  {id:'g10',cat:'gadgets',n:'P15 Game Console 1500/-',sp:1500,icon:'🎮',stock:1,photo:''},
+  {id:'g11',cat:'gadgets',n:'SUP Game Console 350/-',sp:350,icon:'🎮',stock:1,photo:''},
+  {id:'g12',cat:'gadgets',n:'Tornado Drain Cleaner 35/-',sp:35,icon:'🌀',stock:1,photo:''},
+  {id:'g13',cat:'gadgets',n:'Kitchen Foam Cleaner 150/-',sp:150,icon:'🧽',stock:1,photo:''},
+  {id:'g14',cat:'gadgets',n:'BBQ Arc Lighter 100/-',sp:100,icon:'🔥',stock:1,photo:''},
+  {id:'g15',cat:'gadgets',n:'Majik Mosquito Racket 150/-',sp:150,icon:'⚡',stock:1,photo:''},
+  {id:'g16',cat:'gadgets',n:'Calculator 200/-',sp:200,icon:'🔢',stock:1,photo:''},
+  {id:'g17',cat:'gadgets',n:'Water Dispenser 150/-',sp:150,icon:'💧',stock:1,photo:''},
+  {id:'g18',cat:'gadgets',n:'Toilet Cleaning Tablets 50/-',sp:50,icon:'🚽',stock:1,photo:''},
+  {id:'g19',cat:'gadgets',n:'Self Stirring Coffee Mug 250/-',sp:250,icon:'☕',stock:1,photo:''},
+  {id:'g20',cat:'gadgets',n:'Car Sun Shade 150/-',sp:150,icon:'🚗',stock:1,photo:''},
+  {id:'e1',cat:'elec',n:'K12 Bluetooth Speaker 250/-',sp:250,icon:'🔊',stock:1,photo:''},
+  {id:'e2',cat:'elec',n:'Boat Soundbox 480/-',sp:480,icon:'🔊',stock:1,photo:''},
+  {id:'e3',cat:'elec',n:'Hair Dryer 450/-',sp:450,icon:'💨',stock:1,photo:''},
+  {id:'e4',cat:'elec',n:'Trimmer 300/-',sp:300,icon:'✂️',stock:1,photo:''},
+  {id:'e5',cat:'elec',n:'Egg Boiler 270/-',sp:270,icon:'🥚',stock:1,photo:''},
+  {id:'e6',cat:'elec',n:'Garment Steamer 400/-',sp:400,icon:'♨️',stock:1,photo:''},
+  {id:'e7',cat:'elec',n:'Orient Ceiling Fan 3000/-',sp:3000,icon:'🌀',stock:1,photo:''},
+  {id:'e8',cat:'elec',n:'Heater 500/-',sp:500,icon:'🔥',stock:1,photo:''},
+  {id:'e9',cat:'elec',n:'Hair Straightener 2in1 180/-',sp:180,icon:'💈',stock:1,photo:''},
+  {id:'o1',cat:'openbox',n:'Gun Massager 400/-',sp:400,icon:'💆',stock:1,photo:''},
+  {id:'o2',cat:'openbox',n:'Air Bed 3000/-',sp:3000,icon:'🛏️',stock:1,photo:''},
+  {id:'o3',cat:'openbox',n:'5in1 Hot Air Styler 600/-',sp:600,icon:'💈',stock:1,photo:''},
+  {id:'o4',cat:'openbox',n:'Alian Projector 1000/-',sp:1000,icon:'📽️',stock:1,photo:''},
+  {id:'o5',cat:'openbox',n:'Scalp Massager 350/-',sp:350,icon:'💆',stock:1,photo:''},
+  {id:'c1',cat:'chinese',n:'Toy Drift Car 1000/-',sp:1000,icon:'🏎️',stock:1,photo:''},
+  {id:'c2',cat:'chinese',n:'Toy Drone LHX13 750/-',sp:750,icon:'🚁',stock:1,photo:''},
+  {id:'c3',cat:'chinese',n:'Fry Pan 100/-',sp:100,icon:'🍳',stock:1,photo:''},
+  {id:'c4',cat:'chinese',n:'Lunch Box 350/-',sp:350,icon:'🍱',stock:1,photo:''},
+  {id:'c5',cat:'chinese',n:'Vaccuum Flask 300/-',sp:300,icon:'☕',stock:1,photo:''},
+  {id:'c6',cat:'chinese',n:'Breathing Teddy 400/-',sp:400,icon:'🧸',stock:1,photo:''},
+  {id:'c7',cat:'chinese',n:'Toy Aircraft 750/-',sp:750,icon:'✈️',stock:1,photo:''},
+  {id:'c8',cat:'chinese',n:'Modi Stand 40/-',sp:40,icon:'🗿',stock:1,photo:''},
+  {id:'c9',cat:'chinese',n:'MOP 200/-',sp:200,icon:'🧹',stock:1,photo:''},
+  {id:'c10',cat:'chinese',n:'Basket Big 450/-',sp:450,icon:'🧺',stock:1,photo:''},
+  {id:'ot1',cat:'others',n:'Nike Socks Set of 3 595/-',sp:75,icon:'🧦',stock:1,photo:''},
+  {id:'ot2',cat:'others',n:'Welspun Bedsheet 600/-',sp:600,icon:'🛏️',stock:1,photo:''},
+];
+
+// ── STATE
+let cats=[],prods=[],cart={},orders=[];
+let view='cats',activeCat=null,searchQ='';
+let mode='shop',adminOn=false,currentPhoto='';
+
+// ── STORAGE (localStorage for deployed version)
+function saveCats(){try{localStorage.setItem('ae_cats',JSON.stringify(cats));}catch{}}
+function saveProds(){try{localStorage.setItem('ae_prods',JSON.stringify(prods));}catch{}}
+function saveCart(){try{localStorage.setItem('ae_cart',JSON.stringify(cart));}catch{}}
+function saveOrders(){try{localStorage.setItem('ae_orders',JSON.stringify(orders));}catch{}}
+function load(){
+  try{cats=JSON.parse(localStorage.getItem('ae_cats'))||[...DEF_CATS];}catch{cats=[...DEF_CATS];}
+  try{prods=JSON.parse(localStorage.getItem('ae_prods'))||[...DEF_PRODS];}catch{prods=[...DEF_PRODS];}
+  try{cart=JSON.parse(localStorage.getItem('ae_cart'))||{};}catch{cart={};}
+  try{orders=JSON.parse(localStorage.getItem('ae_orders'))||[];}catch{orders=[];}
+  if(!cats.length)cats=[...DEF_CATS];
+  if(!prods.length)prods=[...DEF_PRODS];
+  renderAll();
+}
+
+function cartTotals(){
+  let cnt=0,tot=0;
+  Object.entries(cart).forEach(([pid,q])=>{const p=prods.find(x=>x.id===pid);if(p){cnt+=q;tot+=p.sp*q;}});
+  return{cnt,tot};
+}
+
+// ── MODE
+function setMode(m){
+  mode=m;
+  document.getElementById('shopView').style.display=m==='shop'?'block':'none';
+  document.getElementById('ordersView').style.display=m==='orders'?'block':'none';
+  ['shopBtn','ordersBtn','adminBtn'].forEach(id=>document.getElementById(id).classList.remove('act'));
+  if(m==='orders'){document.getElementById('ordersBtn').classList.add('act');renderOrders();}
+  else{document.getElementById('shopBtn').classList.add('act');updateCartBar();renderAll();}
+}
+function checkAdmin(){
+  if(adminOn)showAdmin();
+  else document.getElementById('adminLogin').classList.add('active');
+}
+function loginAdmin(){
+  if(document.getElementById('adminPwd').value==='akshat123'){
+    adminOn=true;document.getElementById('adminPwd').value='';
+    closeModal('adminLogin');showAdmin();
+  }else alert('Wrong password!');
+}
+function showAdmin(){
+  mode='admin';
+  document.getElementById('shopView').style.display='block';
+  document.getElementById('ordersView').style.display='none';
+  document.getElementById('cartBar').style.display='none';
+  document.getElementById('moqBar').style.display='none';
+  document.getElementById('tabBar').innerHTML='';
+  document.getElementById('searchInput').parentElement.parentElement.style.display='none';
+  ['shopBtn','ordersBtn'].forEach(id=>document.getElementById(id).classList.remove('act'));
+  document.getElementById('adminBtn').classList.add('act');
+  renderAdmin();
+}
+function exitAdmin(){
+  mode='shop';adminOn=false;
+  document.getElementById('searchInput').parentElement.parentElement.style.display='block';
+  document.getElementById('adminBtn').classList.remove('act');
+  renderAll();
+  document.getElementById('shopBtn').classList.add('act');
+}
+
+// ── RENDER
+function renderAll(){renderTabs();renderContent();updateCartBar();updateMOQ();}
+function renderTabs(){
+  if(mode!=='shop'){document.getElementById('tabBar').innerHTML='';return;}
+  const tabs=[{id:'all',name:'All'},...cats];
+  document.getElementById('tabBar').innerHTML=tabs.map(t=>`<div class="tab${((view==='cats'&&t.id==='all')||(view!=='cats'&&activeCat===t.id))?' active':''}" onclick="switchTab('${t.id}')">${t.id!=='all'?t.icon+' ':''}${t.name}</div>`).join('');
+}
+function switchTab(id){
+  searchQ='';document.getElementById('searchInput').value='';
+  view=id==='all'?'cats':'prod';activeCat=id==='all'?null:id;
+  renderTabs();renderContent();
+}
+function renderContent(){
+  const c=document.getElementById('mainContent');
+  if(searchQ){renderSearch(c);return;}
+  if(view==='cats')renderCatGrid(c);else renderProdGrid(c,activeCat);
+}
+function getLatest30(){return[...prods].reverse().slice(0,30);}
+function renderCatGrid(c){
+  let html='<div class="cat-grid">';
+  html+=cats.map(cat=>{
+    const cnt=cat.special==='latest'?getLatest30().length:prods.filter(p=>p.cat===cat.id&&p.stock).length;
+    const isNew=cat.special==='latest';
+    return`<div class="cat-card" onclick="openCat('${cat.id}')" style="${isNew?'border:2px solid #7c3aed;':''}">
+      <div class="cat-img" style="background:${cat.color}">${cat.icon}${isNew?`<span style="position:absolute;top:6px;right:6px;background:#7c3aed;color:#fff;font-size:9px;font-weight:800;padding:2px 6px;border-radius:20px;">NEW</span>`:''}
+      </div>
+      <div class="cat-name">${cat.name}</div>
+      <div class="cat-cnt">${cnt} items</div>
+    </div>`;
+  }).join('');
+  html+=`<div class="add-cat-card" onclick="document.getElementById('catOverlay').classList.add('active')"><div style="font-size:26px;color:#ccc;">＋</div><div style="font-size:11px;color:#aaa;font-weight:600;margin-top:4px;">Add Category</div></div></div>`;
+  c.innerHTML=html;
+}
+function prodCard(p){
+  const q=cart[p.id]||0;
+  const media=p.photo?`<img class="prod-photo" src="${p.photo}" alt="${p.n}" loading="lazy"/>`:`<div class="prod-emoji">${p.icon}</div>`;
+  return`<div class="prod-card"><div class="stock-dot ${p.stock?'dot-in':'dot-out'}"></div>${media}
+    <div class="prod-body"><div class="prod-name">${p.n}</div><div class="prod-price">₹${p.sp}</div>
+    ${!p.stock?`<div class="out-tag">Out of Stock</div>`:q>0?`<div class="qty-row"><button class="qbtn" onclick="chgQty('${p.id}',-1)">−</button><span class="qnum">${q}</span><button class="qbtn" onclick="chgQty('${p.id}',1)">+</button></div>`:`<button class="add-btn" onclick="chgQty('${p.id}',1)">+ Add to Cart</button>`}
+    </div></div>`;
+}
+function renderProdGrid(c,catId){
+  const cat=cats.find(x=>x.id===catId);
+  const ps=cat&&cat.special==='latest'?getLatest30():prods.filter(p=>p.cat===catId);
+  let html=`<div class="prod-hdr"><h2>${cat?cat.icon+' '+cat.name:''}</h2><button class="back-btn" onclick="goBack()">← Back</button></div>`;
+  html+=ps.length?'<div class="prod-grid">'+ps.map(p=>prodCard(p)).join('')+'</div>':`<div class="empty">No products yet.</div>`;
+  c.innerHTML=html;
+}
+function renderSearch(c){
+  const res=prods.filter(p=>p.n.toLowerCase().includes(searchQ.toLowerCase()));
+  c.innerHTML=`<div class="prod-hdr"><h2>Results (${res.length})</h2></div>`+(res.length?'<div class="prod-grid">'+res.map(p=>prodCard(p)).join('')+'</div>':`<div class="empty">No products found.</div>`);
+}
+function onSearch(){searchQ=document.getElementById('searchInput').value.trim();renderContent();}
+function openCat(id){view='prod';activeCat=id;searchQ='';document.getElementById('searchInput').value='';renderTabs();renderContent();}
+function goBack(){view='cats';activeCat=null;renderTabs();renderContent();}
+
+// ── MOQ
+function updateMOQ(){
+  const{cnt,tot}=cartTotals();
+  const pct=Math.min((tot/MOQ)*100,100);
+  if(cnt>0){
+    document.getElementById('moqBar').style.display='block';
+    document.getElementById('moqFill').style.width=pct+'%';
+    document.getElementById('moqAmt').textContent='₹'+tot.toLocaleString('en-IN')+' / ₹5,000';
+    document.getElementById('moqMsg').innerHTML=tot>=MOQ?`<span class="moq-ok">✅ MOQ Reached! Ready to order.</span>`:`<span class="moq-no">Add ₹${(MOQ-tot).toLocaleString('en-IN')} more to reach minimum order.</span>`;
+    const mini=document.getElementById('moqMini');
+    mini.style.display='block';
+    if(tot>=MOQ){mini.className='moq-mini green';mini.textContent='✅ MOQ Reached — Ready to Order!';}
+    else{mini.className='moq-mini red';mini.textContent='⚠️ Need ₹'+(MOQ-tot).toLocaleString('en-IN')+' more for minimum order';}
+  }else{
+    document.getElementById('moqBar').style.display='none';
+    document.getElementById('moqMini').style.display='none';
+  }
+}
+
+// ── CART
+function chgQty(pid,d){cart[pid]=(cart[pid]||0)+d;if(cart[pid]<=0)delete cart[pid];saveCart();updateCartBar();updateMOQ();renderContent();}
+function updateCartBar(){
+  const{cnt,tot}=cartTotals();
+  if(mode==='shop')document.getElementById('cartBar').style.display=cnt>0?'flex':'none';
+  document.getElementById('cartItemsTxt').textContent=cnt+' item'+(cnt!==1?'s':'');
+  document.getElementById('cartTotalTxt').textContent='₹'+tot.toLocaleString('en-IN');
+}
+function openCartModal(){
+  const{tot}=cartTotals();let html='',t=0;
+  Object.entries(cart).forEach(([pid,q])=>{
+    const p=prods.find(x=>x.id===pid);if(!p)return;t+=p.sp*q;
+    const thumb=p.photo?`<div class="ci-thumb"><img src="${p.photo}" alt=""/></div>`:`<div class="ci-thumb">${p.icon}</div>`;
+    html+=`<div class="cart-item-row">${thumb}<div class="cir-name">${p.n}<div class="cir-sub">₹${p.sp} × ${q}</div></div><span class="cir-total">₹${(p.sp*q).toLocaleString('en-IN')}</span><button class="cir-rm" onclick="rmCart('${pid}')">✕</button></div>`;
+  });
+  document.getElementById('cartModalItems').innerHTML=html||'<div class="empty">Cart is empty</div>';
+  document.getElementById('cartGrandTotal').innerHTML='Total: ₹'+t.toLocaleString('en-IN');
+  document.getElementById('moqWarnBox').innerHTML=t>=MOQ?`<div class="moq-good">✅ MOQ of ₹5,000 reached! Ready to order.</div>`:`<div class="moq-warn">⚠️ Minimum order ₹5,000. Add ₹${(MOQ-t).toLocaleString('en-IN')} more.</div>`;
+  const pb=document.getElementById('proceedBtn');pb.disabled=t<MOQ;pb.style.opacity=t<MOQ?'0.5':'1';
+  document.getElementById('cartOverlay').classList.add('active');
+}
+function rmCart(pid){delete cart[pid];saveCart();updateCartBar();updateMOQ();openCartModal();renderContent();}
+function proceedToOrder(){
+  const{tot}=cartTotals();if(tot<MOQ){alert('Minimum order is ₹5,000.');return;}
+  closeModal('cartOverlay');
+  let summary='',t=0;
+  Object.entries(cart).forEach(([pid,q])=>{const p=prods.find(x=>x.id===pid);if(p){summary+=`• ${p.icon} ${p.n} × ${q} = ₹${(p.sp*q).toLocaleString('en-IN')}\n`;t+=p.sp*q;}});
+  document.getElementById('orderSummaryBox').innerHTML='<b>Order Summary:</b><br>'+summary.replace(/\n/g,'<br>')+'<br><b>Total: ₹'+t.toLocaleString('en-IN')+'</b>';
+  document.getElementById('orderOverlay').classList.add('active');
+}
+function sendWhatsApp(){
+  const name=document.getElementById('custName').value.trim();
+  const phone=document.getElementById('custPhone').value.trim();
+  const addr=document.getElementById('custAddr').value.trim();
+  if(!name||!phone){alert('Please enter name and phone.');return;}
+  if(phone.length<10){alert('Enter valid 10-digit phone.');return;}
+  let items='',tot=0;const oItems=[];
+  Object.entries(cart).forEach(([pid,q])=>{const p=prods.find(x=>x.id===pid);if(p){items+=`${p.icon} ${p.n} × ${q} = ₹${(p.sp*q).toLocaleString('en-IN')}\n`;tot+=p.sp*q;oItems.push({name:p.n,qty:q,price:p.sp});}});
+  const msg=`🧾 *AKSHAT ENTERPRISES — ORDER ESTIMATE*\n━━━━━━━━━━━━━━━━━\n👤 *Name:* ${name}\n📞 *Phone:* ${phone}${addr?'\n📍 *Address:* '+addr:''}\n━━━━━━━━━━━━━━━━━\n📦 *Items Ordered:*\n${items}━━━━━━━━━━━━━━━━━\n💰 *Total: ₹${tot.toLocaleString('en-IN')}*\n\n🏪 Akshat Enterprises | akshatent.com\n📞 9310050539\n⏰ We will contact you shortly!`;
+  orders.unshift({id:'ORD'+Date.now(),name,phone,addr,items:oItems,total:tot,time:new Date().toLocaleString('en-IN')});
+  saveOrders();cart={};saveCart();updateCartBar();updateMOQ();
+  closeModal('orderOverlay');
+  window.open('https://wa.me/919310050539?text='+encodeURIComponent(msg),'_blank');
+  setTimeout(()=>alert('✅ Order placed! WhatsApp opened with your estimate.\nAkshat Enterprises will contact you shortly. 🙏'),300);
+  renderContent();
+}
+
+// ── ORDERS
+function renderOrders(){
+  const el=document.getElementById('ordersList');
+  if(!orders.length){el.innerHTML='<div class="empty">No orders yet.</div>';return;}
+  el.innerHTML=orders.map((o,i)=>`<div class="order-card"><div class="order-hdr"><div class="order-name">👤 ${o.name} &nbsp;📞 ${o.phone}</div><div class="order-time">${o.time}</div></div><div style="font-size:12px;color:#444;line-height:1.6;">${o.items.map(it=>`${it.name} × ${it.qty} = ₹${(it.price*it.qty).toLocaleString('en-IN')}`).join('<br>')}</div><div class="order-total">💰 ₹${o.total.toLocaleString('en-IN')}</div><button class="order-wa-btn" onclick="resendWA(${i})">📲 Resend on WhatsApp</button></div>`).join('');
+}
+function resendWA(i){
+  const o=orders[i];let items='';
+  o.items.forEach(it=>{items+=`${it.name} × ${it.qty} = ₹${(it.price*it.qty).toLocaleString('en-IN')}\n`;});
+  window.open('https://wa.me/919310050539?text='+encodeURIComponent(`🧾 *AKSHAT ENTERPRISES — ORDER*\n👤 ${o.name} | 📞 ${o.phone}\n\n📦 *Items:*\n${items}\n💰 *Total: ₹${o.total.toLocaleString('en-IN')}*\n\n🏪 Akshat Enterprises | akshatent.com`),'_blank');
+}
+
+// ── PHOTO
+function handlePhotoUpload(e){
+  const file=e.target.files[0];if(!file)return;
+  if(file.size>2*1024*1024){alert('Photo too large! Use a photo under 2MB.');return;}
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    currentPhoto=ev.target.result;
+    const prev=document.getElementById('photoPreview');
+    prev.src=currentPhoto;prev.classList.add('show');
+    document.getElementById('photoRemoveBtn').classList.add('show');
+    document.getElementById('photoUploadBox').style.display='none';
+  };
+  reader.readAsDataURL(file);
+}
+function removePhoto(){
+  currentPhoto='';
+  const prev=document.getElementById('photoPreview');
+  prev.src='';prev.classList.remove('show');
+  document.getElementById('photoRemoveBtn').classList.remove('show');
+  document.getElementById('photoUploadBox').style.display='block';
+  document.getElementById('photoFileInput').value='';
+}
+
+// ── ADMIN
+function renderAdmin(){
+  const c=document.getElementById('mainContent');
+  let html=`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0 12px;flex-wrap:wrap;gap:8px;">
+    <div style="font-size:15px;font-weight:800;">⚙️ Admin Panel</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <button class="btn-ok" onclick="openAddProd()" style="font-size:12px;padding:7px 12px;">+ Add Product</button>
+      <button class="btn-ok" onclick="document.getElementById('catOverlay').classList.add('active')" style="font-size:12px;padding:7px 12px;background:#2a9d8f;">+ Add Category</button>
+      <button class="btn-c" onclick="exitAdmin()" style="font-size:12px;padding:7px 12px;">Exit</button>
+    </div>
+  </div>`;
+  cats.filter(cat=>cat.special!=='latest').forEach(cat=>{
+    const ps=prods.filter(p=>p.cat===cat.id);
+    html+=`<div class="admin-section"><div class="sec-badge">${cat.icon} ${cat.name} (${ps.length})</div>`;
+    if(!ps.length)html+='<div style="font-size:12px;color:#aaa;margin-bottom:10px;padding-left:4px;">No products yet.</div>';
+    else ps.forEach(p=>{
+      const thumb=p.photo?`<div class="ar-thumb"><img src="${p.photo}" alt=""/></div>`:`<div class="ar-thumb">${p.icon}</div>`;
+      html+=`<div class="admin-row">${thumb}<div class="ar-info"><div class="ar-name">${p.n}</div><div class="ar-meta">₹${p.sp}</div></div><button class="stk-btn ${p.stock?'stk-in':'stk-out'}" onclick="toggleStock('${p.id}')">${p.stock?'✅ In':'❌ Out'}</button><button class="edit-b" onclick="openEditProd('${p.id}')">✏️</button><button class="del-b" onclick="delProd('${p.id}')">🗑️</button></div>`;
+    });
+    html+='</div>';
+  });
+  c.innerHTML=html;
+}
+function openAddProd(){
+  document.getElementById('prodModalTitle').textContent='➕ Add Product';
+  document.getElementById('editProdId').value='';
+  document.getElementById('pName').value='';
+  document.getElementById('pPrice').value='';
+  document.getElementById('pIcon').value='📦';
+  document.getElementById('pStock').value='1';
+  document.getElementById('pCat').innerHTML=cats.filter(c=>c.special!=='latest').map(c=>`<option value="${c.id}">${c.icon} ${c.name}</option>`).join('');
+  removePhoto();
+  document.getElementById('prodOverlay').classList.add('active');
+}
+function openEditProd(pid){
+  const p=prods.find(x=>x.id===pid);if(!p)return;
+  document.getElementById('prodModalTitle').textContent='✏️ Edit Product';
+  document.getElementById('editProdId').value=pid;
+  document.getElementById('pName').value=p.n;
+  document.getElementById('pPrice').value=p.sp;
+  document.getElementById('pIcon').value=p.icon;
+  document.getElementById('pStock').value=p.stock?'1':'0';
+  document.getElementById('pCat').innerHTML=cats.filter(c=>c.special!=='latest').map(c=>`<option value="${c.id}"${c.id===p.cat?' selected':''}>${c.icon} ${c.name}</option>`).join('');
+  currentPhoto=p.photo||'';
+  if(currentPhoto){
+    document.getElementById('photoPreview').src=currentPhoto;
+    document.getElementById('photoPreview').classList.add('show');
+    document.getElementById('photoRemoveBtn').classList.add('show');
+    document.getElementById('photoUploadBox').style.display='none';
+  }else removePhoto();
+  document.getElementById('prodOverlay').classList.add('active');
+}
+function saveProduct(){
+  const pid=document.getElementById('editProdId').value;
+  const n=document.getElementById('pName').value.trim();
+  const sp=parseFloat(document.getElementById('pPrice').value);
+  const icon=document.getElementById('pIcon').value.trim()||'📦';
+  const cat=document.getElementById('pCat').value;
+  const stock=parseInt(document.getElementById('pStock').value);
+  if(!n||!sp){alert('Name and price required.');return;}
+  if(pid){const i=prods.findIndex(x=>x.id===pid);if(i>=0)prods[i]={...prods[i],n,sp,icon,cat,stock,photo:currentPhoto};}
+  else prods.push({id:'p'+Date.now(),cat,n,sp,icon,stock,photo:currentPhoto});
+  saveProds();closeModal('prodOverlay');renderAdmin();
+}
+function delProd(pid){
+  if(!confirm('Delete this product?'))return;
+  prods=prods.filter(x=>x.id!==pid);
+  if(cart[pid]){delete cart[pid];saveCart();}
+  saveProds();renderAdmin();
+}
+function toggleStock(pid){
+  const p=prods.find(x=>x.id===pid);if(p)p.stock=p.stock?0:1;
+  saveProds();renderAdmin();
+}
+function addCategory(){
+  const name=document.getElementById('newCatName').value.trim();
+  const icon=document.getElementById('newCatIcon').value.trim()||'🗂️';
+  const color=document.getElementById('newCatColor').value;
+  if(!name){alert('Enter category name.');return;}
+  cats.push({id:'cat'+Date.now(),name:name.toUpperCase(),icon,color});
+  saveCats();closeModal('catOverlay');
+  document.getElementById('newCatName').value='';
+  if(mode==='admin')renderAdmin();else renderAll();
+}
+function closeModal(id){document.getElementById(id).classList.remove('active');}
+document.querySelectorAll('.overlay').forEach(el=>{el.addEventListener('click',function(e){if(e.target===this)this.classList.remove('active');});});
+
+load();
+</script>
+</body>
+</html>
